@@ -1,0 +1,30 @@
+/* Design tokens taken from vialit.at (Elementor global colours and typography). */
+:root {
+  /* Colours */
+  --color-red: #d7181d; /* accent: buttons, tiles, highlights */
+  --color-red-dark: #b31318;
+  --color-yellow: #f7cb01; /* secondary button */
+  --color-anthracite: #3d3d3b; /* dark text on yellow, dark surfaces */
+  --color-grey: #5a5a5a; /* secondary text */
+  --color-grey-light: #f4f4f4; /* section backgrounds */
+  --color-text: #000000;
+  --color-nav: #0c0d0e;
+  --color-white: #ffffff;
+
+  /* Typography */
+  --font-base: Helvetica, 'Helvetica Neue', Arial, sans-serif;
+  --font-heading: 'Source Sans 3', Helvetica, Arial, sans-serif;
+  --fs-base: 16px;
+  --lh-base: 23px;
+  --fs-h1: clamp(2rem, 4vw + 1rem, 2.75rem); /* 44px on desktop */
+  --fs-h2: 1.375rem; /* 22px, uppercase */
+  --fs-h3: 1.156rem; /* 18.5px, uppercase */
+
+  /* Shape and spacing */
+  --radius: 3px;
+  --container: 1200px;
+  --gutter: 20px;
+  --section-space: clamp(56px, 8vw, 96px);
+  --header-height: 56px;
+  --shadow-card: 0 2px 12px rgb(0 0 0 / 0.08);
+}
