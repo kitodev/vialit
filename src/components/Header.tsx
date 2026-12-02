@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { languages, langLabel, langPath, type Lang, type Strings } from '../i18n';
+import { langPath, type Lang, type Strings } from '../i18n';
 import { site } from '../content/site';
 import { Logo } from './Logo';
-import { Flag } from './Flag';
+import { LangSwitch } from './LangSwitch';
 
 export function Header({ lang, t }: { lang: Lang; t: Strings }) {
   const [open, setOpen] = useState(false);
@@ -44,18 +44,7 @@ export function Header({ lang, t }: { lang: Lang; t: Strings }) {
               <a href="#kapcsolat" onClick={close}>{t.nav.contact}</a>
             </li>
           </ul>
-          <ul className="lang-switch__list" aria-label={t.langSwitch.label}>
-            {languages
-              .filter((l) => l !== lang)
-              .map((l) => (
-                <li key={l}>
-                  <a className="lang-switch" href={langPath[l]} hrefLang={l} lang={l} aria-label={langLabel[l].name}>
-                    <Flag lang={l} />
-                    <span>{langLabel[l].short}</span>
-                  </a>
-                </li>
-              ))}
-          </ul>
+          <LangSwitch lang={lang} label={t.langSwitch.label} />
         </nav>
       </div>
     </header>
