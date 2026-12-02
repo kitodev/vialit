@@ -1,4 +1,4 @@
-import { languages, langPath, strings, type Lang } from './i18n';
+import { defaultLang, languages, langPath, strings, type Lang } from './i18n';
 import { site } from './content/site';
 import { products } from './content/products';
 
@@ -58,7 +58,7 @@ export function renderHead(lang: Lang): string {
 
   const alternates = languages
     .map((l) => `<link rel="alternate" hreflang="${l}" href="${abs(l)}" />`)
-    .concat(`<link rel="alternate" hreflang="x-default" href="${abs('hu')}" />`)
+    .concat(`<link rel="alternate" hreflang="x-default" href="${abs(defaultLang)}" />`)
     .join('\n    ');
 
   return `<title>${esc(t.title)}</title>

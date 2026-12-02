@@ -1,5 +1,6 @@
 // Writes a fully rendered, SEO-ready HTML file for each language:
-//   dist/index.html     -> Hungarian (/)
+//   dist/index.html     -> Romanian (/), the default
+//   dist/hu/index.html  -> Hungarian (/hu/)
 //   dist/en/index.html  -> English (/en/)
 // plus dist/sitemap.xml and dist/robots.txt.
 import fs from 'node:fs';
@@ -18,7 +19,7 @@ const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
 
 for (const lang of languages) {
   const html = template
-    .replace('<html lang="hu">', `<html lang="${lang}">`)
+    .replace('<html lang="ro">', `<html lang="${lang}">`)
     .replace('<!--app-head-->', renderHead(lang))
     .replace('<!--app-html-->', render(lang));
 

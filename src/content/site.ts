@@ -24,11 +24,12 @@ export const site = {
   mapEmbedUrl: '',
   /** TODO: links to the imprint and privacy policy pages or PDFs. */
   legal: {
-    imprint: { hu: '#', en: '#' },
-    privacy: { hu: '#', en: '#' },
+    imprint: { ro: '#', hu: '#', en: '#' },
+    privacy: { ro: '#', hu: '#', en: '#' },
   },
   /** The Downloads menu item leads to the original Vialit downloads page. */
   downloadsUrl: {
+    ro: 'https://vialit.at/en/downloads/',
     hu: 'https://vialit.at/downloads/',
     en: 'https://vialit.at/en/downloads/',
   },

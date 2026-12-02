@@ -1,13 +1,13 @@
 # Vialit landing page
 
-Egyoldalas, kétnyelvű (magyar `/`, angol `/en/`) landing page React + TypeScript + Vite alapon.
+Egyoldalas, háromnyelvű (román `/` – alapértelmezett, magyar `/hu/`, angol `/en/`) landing page React + TypeScript + Vite alapon.
 A build minden nyelvhez kész, előre renderelt HTML-t készít (SEO), amelyet a React a böngészőben hidratál.
 
 ## Indítás
 
 ```bash
 npm install
-npm run dev      # fejlesztői szerver: http://localhost:5173 (angol: /en/)
+npm run dev      # fejlesztői szerver: http://localhost:5173 (magyar: /hu/, angol: /en/)
 npm run build    # éles build a dist/ mappába
 npm run preview  # a build kipróbálása
 ```
@@ -19,7 +19,7 @@ A `dist/` mappa tartalma bármilyen statikus tárhelyre feltölthető (Netlify, 
 | Fájl | Mit |
 | --- | --- |
 | `src/content/site.ts` | cégnév, domain, telefon, e-mail, cím, impresszum/adatvédelem linkek, opcionálisan űrlap-végpont és térkép |
-| `src/i18n.ts` | Rólunk szöveg (magyar és angol), szükség esetén a többi szöveg |
+| `src/i18n.ts` | Rólunk szöveg (román, magyar és angol), szükség esetén a többi szöveg |
 | `src/content/products.ts` | Stradalan leírása; termékképek (`image: '/images/products/<slug>.webp'`) |
 | `src/components/Logo.tsx` | a valódi logó (`public/logo.svg`) |
 | `public/og-image.jpg` | 1200×630 px megosztási kép (Facebook, LinkedIn) |
@@ -33,7 +33,7 @@ src/
   main.tsx             kliens belépési pont (hidratálás)
   entry-server.tsx     build idejű renderelés
   seo.ts               title, meta, canonical, hreflang, Open Graph, JSON-LD, sitemap, robots
-  i18n.ts              magyar és angol szövegek
+  i18n.ts              román, magyar és angol szövegek
   content/             cégadatok és termékek
   components/          Header, Hero, QuickLinks, About, Products, Contact, Footer
   styles/tokens.css    a vialit.at színei, betűi, méretei

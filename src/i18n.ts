@@ -1,19 +1,30 @@
-export type Lang = 'hu' | 'en';
+export type Lang = 'ro' | 'hu' | 'en';
 
-export const languages: Lang[] = ['hu', 'en'];
+export const languages: Lang[] = ['ro', 'hu', 'en'];
 
-/** Hungarian lives at "/", English at "/en/". */
-export const langPath: Record<Lang, string> = { hu: '/', en: '/en/' };
+/** Default language. Romanian lives at "/", Hungarian at "/hu/", English at "/en/". */
+export const defaultLang: Lang = 'ro';
+
+export const langPath: Record<Lang, string> = { ro: '/', hu: '/hu/', en: '/en/' };
+
+/** Names shown in the language switcher, each in its own language. */
+export const langLabel: Record<Lang, { name: string; short: string }> = {
+  ro: { name: 'Română', short: 'RO' },
+  hu: { name: 'Magyar', short: 'HU' },
+  en: { name: 'English', short: 'EN' },
+};
 
 export function langFromPath(pathname: string): Lang {
-  return pathname.startsWith('/en') ? 'en' : 'hu';
+  if (pathname.startsWith('/en')) return 'en';
+  if (pathname.startsWith('/hu')) return 'hu';
+  return defaultLang;
 }
 
 export interface Strings {
   meta: { title: string; description: string; locale: string };
   skipLink: string;
   nav: { label: string; about: string; products: string; downloads: string; contact: string; menu: string; close: string };
-  langSwitch: { label: string; other: string; otherShort: string };
+  langSwitch: { label: string };
   hero: { kicker: string; titleLead: string; titleAccent: string; titleTail: string; text: string; cta: string };
   about: { heading: string; paragraphs: string[]; facts: { value: string; label: string }[] };
   products: { heading: string; intro: string; more: string; newTab: string };
@@ -29,6 +40,61 @@ export interface Strings {
 }
 
 export const strings: Record<Lang, Strings> = {
+  ro: {
+    meta: {
+      title: 'Asfalt reactiv Vialit și produse pentru întreținerea drumurilor în Ungaria',
+      description:
+        'Viacore, Rephalt, Refug, Stradafix și alte produse Vialit pentru repararea gropilor, etanșarea rosturilor și reabilitarea asfaltului. Solicitați o ofertă!',
+      locale: 'ro_RO',
+    },
+    skipLink: 'Salt la conținut',
+    nav: { label: 'Meniu principal', about: 'Despre noi', products: 'Produse', downloads: 'Descărcări', contact: 'Contact', menu: 'Meniu', close: 'Închide meniul' },
+    langSwitch: { label: 'Limbă' },
+    hero: {
+      kicker: 'Know-how în întreținerea drumurilor din 1928',
+      titleLead: 'Reparații rutiere durabile',
+      titleAccent: 'cu asfalt reactiv',
+      titleTail: 'pe tot parcursul anului',
+      text: 'Repararea gropilor, etanșarea rosturilor și reabilitarea asfaltului – rapid, cu închideri scurte ale traficului și materiale ecologice.',
+      cta: 'Produsele noastre',
+    },
+    about: {
+      heading: 'Despre noi',
+      // TODO: replace with the client's own text.
+      paragraphs: [
+        'Distribuim produsele Vialit în Ungaria. Ajutăm autoritățile locale, administratorii de drumuri, constructorii și clienții privați să găsească soluția potrivită, de la repararea gropilor și etanșarea rosturilor până la reabilitarea suprafețelor întregi.',
+        'Producătorul austriac Vialit Asphalt dezvoltă de zeci de ani materiale pentru întreținerea drumurilor. Produsele sale reactive nu conțin solvenți, se aplică la rece și necesită doar închideri scurte ale traficului.',
+      ],
+      facts: [
+        { value: '1928', label: 'din acest an în întreținerea drumurilor' },
+        { value: '10', label: 'produse într-un singur loc' },
+        { value: '0–40 °C', label: 'temperatura de aplicare (Viacore®)' },
+      ],
+    },
+    products: {
+      heading: 'Produse',
+      intro: 'Asfalturi reactive, materiale pentru etanșarea rosturilor și produse speciale pentru orice lucrare de întreținere a drumurilor.',
+      more: 'Detalii',
+      newTab: '(se deschide într-o filă nouă)',
+    },
+    contact: {
+      heading: 'Contact',
+      intro: 'Aveți o întrebare sau doriți o ofertă? Scrieți-ne și vă vom răspunde în curând.',
+      phone: 'Telefon',
+      email: 'E-mail',
+      address: 'Adresă',
+      form: {
+        name: 'Nume',
+        email: 'Adresă de e-mail',
+        message: 'Mesaj',
+        consent: 'Accept politica de confidențialitate.',
+        submit: 'Trimite mesajul',
+        sent: 'Vă mulțumim, am primit mesajul dumneavoastră!',
+        mapTitle: 'Hartă',
+      },
+    },
+    footer: { rights: 'Toate drepturile rezervate.', imprint: 'Informații legale', privacy: 'Politica de confidențialitate', downloads: 'Descărcări' },
+  },
   hu: {
     meta: {
       title: 'Vialit reaktív aszfalt és útfenntartási termékek Magyarországon',
@@ -38,7 +104,7 @@ export const strings: Record<Lang, Strings> = {
     },
     skipLink: 'Ugrás a tartalomra',
     nav: { label: 'Főmenü', about: 'Rólunk', products: 'Termékek', downloads: 'Letöltések', contact: 'Kapcsolat', menu: 'Menü', close: 'Menü bezárása' },
-    langSwitch: { label: 'Nyelv', other: 'English', otherShort: 'EN' },
+    langSwitch: { label: 'Nyelv' },
     hero: {
       kicker: 'Útfenntartás 1928 óta bevált technológiával',
       titleLead: 'Tartós útjavítás',
@@ -93,7 +159,7 @@ export const strings: Record<Lang, Strings> = {
     },
     skipLink: 'Skip to content',
     nav: { label: 'Main menu', about: 'About us', products: 'Products', downloads: 'Downloads', contact: 'Contact', menu: 'Menu', close: 'Close menu' },
-    langSwitch: { label: 'Language', other: 'Magyar', otherShort: 'HU' },
+    langSwitch: { label: 'Language' },
     hero: {
       kicker: 'Road maintenance know-how since 1928',
       titleLead: 'Lasting road repairs',

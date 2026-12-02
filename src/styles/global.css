@@ -152,19 +152,38 @@ main:focus {
   border-bottom-color: var(--color-red);
 }
 
+.lang-switch__list {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 .lang-switch {
-  padding: 6px 12px;
-  border: 1px solid var(--color-anthracite);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
   border-radius: var(--radius);
-  color: var(--color-anthracite);
+  color: var(--color-red);
   font-weight: 700;
-  font-size: 14px;
+  font-size: 17px;
+  line-height: 1;
   text-decoration: none;
+  transition: background-color 0.2s;
 }
 
 .lang-switch:hover {
-  background: var(--color-anthracite);
-  color: var(--color-white);
+  background: var(--color-grey-light);
+}
+
+.lang-switch .flag {
+  display: block;
+  width: 28px;
+  height: 19px;
+  flex: none;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.12);
 }
 
 .nav-toggle {
@@ -236,7 +255,7 @@ main:focus {
     border-bottom: 1px solid var(--color-grey-light);
   }
 
-  .lang-switch {
+  .lang-switch__list {
     align-self: flex-start;
     margin-top: 16px;
   }
