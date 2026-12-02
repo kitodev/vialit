@@ -48,11 +48,11 @@ export function LangSwitch({ lang, label }: { lang: Lang; label: string }) {
               href={langPath[l]}
               hrefLang={l}
               lang={l}
+              aria-label={langLabel[l].name}
               aria-current={l === lang ? 'true' : undefined}
             >
               <Flag lang={l} />
-              <span className="lang-switch__code">{langLabel[l].short}</span>
-              <span className="lang-switch__name">{langLabel[l].name}</span>
+              <span>{langLabel[l].short}</span>
             </a>
           </li>
         ))}

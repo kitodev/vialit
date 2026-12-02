@@ -195,7 +195,7 @@ main:focus {
   right: 0;
   top: calc(100% + 6px);
   z-index: 60;
-  min-width: 170px;
+  min-width: 100%;
   margin: 0;
   padding: 6px 0;
   list-style: none;
@@ -218,12 +218,6 @@ main:focus {
 
 .lang-switch__option[aria-current='true'] {
   background: var(--color-grey-light);
-}
-
-.lang-switch__name {
-  color: var(--color-anthracite);
-  font-weight: 400;
-  font-size: 15px;
 }
 
 .lang-switch .flag {
